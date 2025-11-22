@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Icons, CryptoIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { Icons } from "@/components/icons";
 import {
   SidebarHeader,
   SidebarContent,
@@ -30,8 +29,8 @@ const links = [
 ];
 
 const tools = [
-    { href: "/tools/api-error-insights", label: "API Insights", icon: Bot },
-]
+  { href: "/tools/api-error-insights", label: "API Insights", icon: Bot },
+];
 
 export function MainNav() {
   const pathname = usePathname();
@@ -46,47 +45,51 @@ export function MainNav() {
           </span>
         </Link>
       </SidebarHeader>
+
       <SidebarContent className="p-2">
         <SidebarMenu>
           {links.map((link) => (
             <SidebarMenuItem key={link.href}>
-              <Link href={link.href} passHref legacyBehavior>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))}
-                  className="w-full justify-start"
-                >
-                  <a>
-                    <link.icon className="h-4 w-4" />
-                    <span>{link.label}</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+              <SidebarMenuButton
+                asChild
+                isActive={
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname.startsWith(link.href))
+                }
+                className="w-full justify-start"
+              >
+                <Link href={link.href}>
+                  <link.icon className="h-4 w-4" />
+                  <span>{link.label}</span>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
-        <Separator className="my-4" />
-        <p className="px-4 text-xs font-semibold uppercase text-muted-foreground/80 tracking-wider">Tools</p>
-        <SidebarMenu className="mt-2">
-            {tools.map((link) => (
-                <SidebarMenuItem key={link.href}>
-                <Link href={link.href} passHref legacyBehavior>
-                    <SidebarMenuButton
-                    asChild
-                    isActive={pathname === link.href}
-                    className="w-full justify-start"
-                    >
-                    <a>
-                        <link.icon className="h-4 w-4" />
-                        <span>{link.label}</span>
-                    </a>
-                    </SidebarMenuButton>
-                </Link>
-                </SidebarMenuItem>
-            ))}
-        </SidebarMenu>
 
+        <Separator className="my-4" />
+        <p className="px-4 text-xs font-semibold uppercase text-muted-foreground/80 tracking-wider">
+          Tools
+        </p>
+
+        <SidebarMenu className="mt-2">
+          {tools.map((link) => (
+            <SidebarMenuItem key={link.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === link.href}
+                className="w-full justify-start"
+              >
+                <Link href={link.href}>
+                  <link.icon className="h-4 w-4" />
+                  <span>{link.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
       </SidebarContent>
+
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
